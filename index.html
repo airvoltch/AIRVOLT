@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f4f3ef">
+  <meta name="description" content="AIRVOLT — Unterstütze den Weg vom Konzept zum Prototyp und zur möglichen Produktion.">
+  <title>AIRVOLT — From vision to reality</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{--paper:#f4f3ef;--ink:#111310;--muted:#73766f;--line:#d9d9d1;--accent:#b8fa55;--dark:#151813;--max:1200px}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:"DM Sans",sans-serif}
+    a{color:inherit;text-decoration:none}button,input{font:inherit}.wrap{width:min(var(--max),calc(100% - 48px));margin:auto}
+    header{height:78px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);position:sticky;top:0;background:#f4f3eff0;backdrop-filter:blur(14px);z-index:10}
+    .brand{font:800 23px Manrope,sans-serif;letter-spacing:.19em}.brand small{display:block;font:600 8px "DM Sans";letter-spacing:.38em;color:var(--muted);margin-top:4px}
+    nav{display:flex;gap:28px;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#4e514b}nav a:hover{color:#000}
+    .nav-cta,.button{display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--ink);padding:13px 19px;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;transition:.2s}
+    .nav-cta:hover,.button:hover{background:var(--ink);color:white}.button.primary{background:var(--accent);border-color:var(--accent);color:#10130c}.button.primary:hover{background:#c9ff7b}
+    .hero{min-height:690px;display:grid;grid-template-columns:1fr .88fr;gap:5vw;align-items:center;padding:76px 0 84px}
+    .eyebrow{font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:var(--muted);font-weight:700}
+    h1,h2,h3,p{margin-top:0}h1{font:500 clamp(56px,8vw,112px)/.96 Manrope,sans-serif;letter-spacing:-.075em;margin:24px 0}
+    h1 span{display:block;color:#777b72}.hero-copy{max-width:510px;font-size:17px;line-height:1.7;color:#555950}
+    .hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
+    .visual{min-height:480px;background:#dfe2d9;position:relative;overflow:hidden;display:grid;place-items:center}
+    .visual:before{content:"";position:absolute;width:78%;aspect-ratio:1;border:1px solid #aab0a4;border-radius:50%;box-shadow:0 0 0 55px #dfe2d9,0 0 0 56px #aab0a4,0 0 0 112px #dfe2d9,0 0 0 113px #aab0a4}
+    .visual-mark{position:relative;text-align:center;font:800 clamp(28px,4vw,52px) Manrope;letter-spacing:.2em}
+    .visual-mark small{display:block;font:600 9px "DM Sans";letter-spacing:.34em;margin-top:12px;color:#60665b}
+    .visual-note{position:absolute;bottom:20px;left:22px;font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:#555d50}
+    .countdown{background:var(--dark);color:#fff;padding:32px 0}
+    .count-row{display:flex;align-items:center;justify-content:space-between;gap:30px}.count-label{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:#b5b9ad}
+    .count-values{display:flex;gap:clamp(12px,3vw,42px)}.unit{text-align:center;min-width:55px}.unit strong{display:block;font:600 clamp(25px,4vw,42px) Manrope;letter-spacing:-.05em}.unit span{font-size:9px;letter-spacing:.15em;text-transform:uppercase;color:#a9aea1}
+    .section{padding:110px 0;border-bottom:1px solid var(--line)}.section-head{display:flex;justify-content:space-between;gap:40px;align-items:end;margin-bottom:46px}
+    h2{font:500 clamp(36px,5vw,64px)/1.04 Manrope;letter-spacing:-.06em;margin:14px 0 0;max-width:700px}
+    .intro{max-width:380px;color:var(--muted);font-size:14px;line-height:1.7;margin:0}
+    .funding{background:#e8e9e2;padding:38px;display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}
+    .goal{font:600 clamp(40px,6vw,70px) Manrope;letter-spacing:-.06em;margin:10px 0}
+    .progress{height:7px;background:#cdd0c6;margin:25px 0 12px;overflow:hidden}.progress span{display:block;height:100%;width:0;background:#171b13;transition:width .5s}
+    .small{font-size:11px;color:var(--muted);line-height:1.6}.amounts{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:18px 0}
+    .amount{background:transparent;border:1px solid #b9bdb2;padding:14px 8px;cursor:pointer;font-weight:700}.amount[aria-pressed=true]{background:var(--dark);color:#fff;border-color:var(--dark)}
+    .custom-amount{width:100%;padding:15px;border:1px solid #b9bdb2;background:#f8f8f4;margin-bottom:12px}
+    .payment-note{font-size:10px;color:var(--muted);line-height:1.6;margin-top:12px}
+    .gallery-locked{background:#e4e5de;padding:70px 25px;text-align:center;border:1px solid var(--line)}
+    .lock{font-size:28px;margin-bottom:15px}.gallery-locked h3{font:500 30px Manrope;letter-spacing:-.04em;margin-bottom:10px}
+    .gallery-grid{display:none;grid-template-columns:repeat(3,1fr);gap:12px}.gallery-grid.unlocked{display:grid}
+    .gallery-grid figure{margin:0;background:#ddd;min-height:240px;overflow:hidden}.gallery-grid img{width:100%;height:100%;object-fit:cover;display:block}
+    .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}.step{border-top:1px solid var(--ink);padding-top:20px}.step b{font:500 34px Manrope;color:#92968b}.step h3{font:600 21px Manrope;margin:22px 0 10px}.step p{font-size:13px;color:var(--muted);line-height:1.7}
+    .manifesto{background:var(--dark);color:white;padding:100px 0}.manifesto h2{max-width:900px}.manifesto p{color:#b8bdb1;max-width:540px;line-height:1.8;margin-top:25px}
+    footer{padding:35px 0;color:var(--muted);font-size:11px}.footer-row{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+    .status{font-size:11px;min-height:18px;color:#51584b}.legal{font-size:10px;color:var(--muted);line-height:1.7;margin-top:28px}
+    @media(max-width:760px){.wrap{width:min(100% - 32px,var(--max))}header{height:68px}nav{display:none}.hero{grid-template-columns:1fr;padding:65px 0 45px;min-height:auto}.visual{min-height:310px}.count-row,.section-head{align-items:flex-start;flex-direction:column}.section{padding:75px 0}.funding{grid-template-columns:1fr;padding:25px;gap:28px}.steps{grid-template-columns:1fr}.gallery-grid{grid-template-columns:1fr}.gallery-grid figure{min-height:220px}.count-values{width:100%;justify-content:space-between}.unit{min-width:0}}
+  </style>
+</head>
+<body>
+<header><div class="wrap" style="display:flex;align-items:center;justify-content:space-between;width:100%"><a class="brand" href="#">AIRVOLT<small>SWISS INNOVATION PROJECT</small></a><nav><a href="#vision">Vision</a><a href="#support">Unterstützen</a><a href="#gallery">Galerie</a><a href="#roadmap">Weg nach vorn</a></nav><a class="nav-cta" href="#support">Projekt unterstützen ↗</a></div></header>
+<main>
+  <section class="wrap hero" id="top">
+    <div><div class="eyebrow">Eine Vision. Ein nächster Schritt.</div><h1>Ideas take<br><span>flight.</span></h1>
+      <p class="hero-copy">AIRVOLT entwickelt eine neue Vision. Mit deiner Unterstützung soll aus einer Idee ein sorgfältig geprüfter Prototyp werden – als Grundlage für die nächsten Schritte in Richtung Produktion.</p>
+      <div class="hero-actions"><a class="button primary" href="#support">AIRVOLT unterstützen ↗</a><a class="button" href="#vision">Unsere Vision</a></div>
+    </div>
+    <div class="visual" aria-label="AIRVOLT Markenmotiv"><div class="visual-mark">AIRVOLT<small>FROM VISION TO REALITY</small></div><div class="visual-note">Independent development project · Switzerland</div></div>
+  </section>
+  <section class="countdown"><div class="wrap count-row"><div><div class="count-label">Die AIRVOLT Galerie öffnet in</div><div class="small" style="color:#a9aea1;margin-top:8px">22. Dezember 2026 · 10:53 · Europe/Zurich</div></div><div class="count-values" id="countdown"><div class="unit"><strong id="days">—</strong><span>Tage</span></div><div class="unit"><strong id="hours">—</strong><span>Stunden</span></div><div class="unit"><strong id="minutes">—</strong><span>Minuten</span></div><div class="unit"><strong id="seconds">—</strong><span>Sekunden</span></div></div></div></section>
+  <section class="section" id="vision"><div class="wrap"><div class="section-head"><div><div class="eyebrow">01 / Die Vision</div><h2>Aus einer Idee soll etwas Reales werden.</h2></div><p class="intro">AIRVOLT steht für den Mut, neue Wege zu denken. Der nächste Meilenstein ist ein nachvollziehbarer Entwicklungsprozess – mit Tests, Dokumentation und unabhängiger Prüfung.</p></div><div class="steps"><article class="step"><b>01</b><h3>Unterstützung bündeln</h3><p>Eine Gemeinschaft aufbauen, die den nächsten Entwicklungsschritt möglich macht.</p></article><article class="step"><b>02</b><h3>Prototyp entwickeln</h3><p>Ein Entwicklungsmodell aufbauen und die Ergebnisse transparent dokumentieren.</p></article><article class="step"><b>03</b><h3>Produktion vorbereiten</h3><p>Erst nach erfolgreicher Prüfung die nächsten Schritte in Richtung Fertigung planen.</p></article></div></div></section>
+  <section class="section" id="support"><div class="wrap"><div class="section-head"><div><div class="eyebrow">02 / Projektfinanzierung</div><h2>Hilf mit, den nächsten Schritt möglich zu machen.</h2></div><p class="intro">Jeder freiwillige Beitrag unterstützt die Entwicklung des AIRVOLT-Prototyps. Das Finanzierungsziel ist CHF 100'000.</p></div>
+    <div class="funding"><div><div class="eyebrow">Gemeinsames Finanzierungsziel</div><div class="goal">CHF 100'000</div><div class="progress"><span id="progress-bar"></span></div><div class="small"><strong id="raised">CHF 0</strong> bestätigt eingegangen · <span id="percent">0%</span> des Ziels</div><p class="payment-note">Der angezeigte Stand wird ausschliesslich aus bestätigten Zahlungen aktualisiert. Ausstehende oder fehlgeschlagene Zahlungen zählen nicht.</p></div>
+      <div><div class="eyebrow">Dein Beitrag</div><div class="amounts"><button class="amount" data-amount="25" aria-pressed="false">CHF 25</button><button class="amount" data-amount="50" aria-pressed="true">CHF 50</button><button class="amount" data-amount="100" aria-pressed="false">CHF 100</button><button class="amount" data-amount="250" aria-pressed="false">CHF 250</button><button class="amount" data-amount="500" aria-pressed="false">CHF 500</button><button class="amount" data-amount="1000" aria-pressed="false">CHF 1'000</button></div>
+      <label class="eyebrow" for="custom">Oder eigener Betrag (CHF)</label><input class="custom-amount" id="custom" type="number" min="5" max="10000" step="1" value="50">
+      <div class="small" style="margin:8px 0 10px">TWINT-Empfänger</div>
+      <div style="font:600 clamp(20px,3vw,27px) Manrope;letter-spacing:.02em;margin-bottom:12px" id="twint-number">+41 76 322 79 81</div>
+      <button class="button primary" id="copy-twint" style="width:100%">TWINT-Nummer kopieren</button>
+      <div class="status" id="payment-status" role="status" aria-live="polite"></div>
+      <p class="payment-note">Der ausgewählte Betrag wird hier angezeigt. Beim Kopieren wird die TWINT-Nummer in die Zwischenablage übernommen. Öffne danach TWINT und erfasse den Betrag von Hand. Bis einschliesslich 12. Januar 2027 erfolgt keine Weiterleitung zu einem externen Zahlungslink. Beiträge sind Unterstützungszahlungen und keine Beteiligung, Anlage oder Zusage auf eine Rendite.</p></div>
+    </div>
+  </div></section>
+  <section class="section" id="gallery"><div class="wrap"><div class="section-head"><div><div class="eyebrow">03 / AIRVOLT Galerie</div><h2>Einblicke in die Modelle.</h2></div><p class="intro">Die Galerie wird zum festgelegten Zeitpunkt automatisch freigeschaltet.</p></div>
+    <div class="gallery-locked" id="gallery-locked"><div class="lock">◌</div><h3>Die Galerie wird geöffnet.</h3><p class="small">Freischaltung am 22. Dezember 2026 um 10:53 Uhr (Europe/Zurich).</p></div>
+    <div class="gallery-grid" id="gallery-grid" aria-live="polite"></div>
+    <p class="legal">Hinweis: Es werden nur vom Projekt bereitgestellte Originalbilder angezeigt. Bitte die freigegebenen AIRVOLT-Modellbilder in <code>public/assets/airvolt/</code> ablegen und in <code>gallery.json</code> eintragen. Bis dahin bleibt die Galerie leer statt fremde oder erfundene Modelle zu zeigen.</p>
+  </div></section>
+  <section class="manifesto" id="roadmap"><div class="wrap"><div class="eyebrow" style="color:#b5b9ad">04 / Der Weg nach vorn</div><h2>Erst beweisen. Dann wachsen.</h2><p>Unterstützung ermöglicht Entwicklung – sie ersetzt keine technische Prüfung. AIRVOLT veröffentlicht Fortschritte ehrlich und unterscheidet klar zwischen Konzept, Prototyp, validiertem Ergebnis und möglicher Serienproduktion.</p><a class="button primary" href="#support">Teil der Reise werden ↗</a></div></section>
+</main>
+<footer><div class="wrap footer-row"><div>© <span id="year"></span> AIRVOLT · Switzerland</div><div><a href="legal.html">Rechtliche Hinweise</a> &nbsp;·&nbsp; <a href="legal.html">Kontakt / Rechtliches</a></div><div>Swiss Modernist / Independent project</div></div></footer>
+<script>
+(() => {
+  const target = new Date('2026-12-22T10:53:00+01:00').getTime();
+  const $ = id => document.getElementById(id);
+  const gallery = $('gallery-grid'), locked = $('gallery-locked');
+  function tick(){
+    const left = target - Date.now();
+    if(left <= 0){ ['days','hours','minutes','seconds'].forEach(k=>$(k).textContent='00'); unlockGallery(); return; }
+    const d=Math.floor(left/86400000), h=Math.floor(left%86400000/3600000), m=Math.floor(left%3600000/60000), s=Math.floor(left%60000/1000);
+    $('days').textContent=String(d).padStart(2,'0'); $('hours').textContent=String(h).padStart(2,'0'); $('minutes').textContent=String(m).padStart(2,'0'); $('seconds').textContent=String(s).padStart(2,'0');
+  }
+  async function unlockGallery(){
+    locked.hidden=true;
+    try{
+      const res=await fetch('./assets/airvolt/gallery.json',{cache:'no-store'});
+      if(!res.ok) throw new Error('gallery list missing');
+      const items=await res.json();
+      gallery.innerHTML='';
+      for(const item of items){
+        if(!item || typeof item.src!=='string' || !item.src.startsWith('./')) continue;
+        const figure=document.createElement('figure'), img=document.createElement('img');
+        img.src=item.src; img.alt=typeof item.alt==='string'?item.alt:'AIRVOLT Originalmodell'; img.loading='lazy';
+        figure.appendChild(img); gallery.appendChild(figure);
+      }
+      if(gallery.children.length) gallery.classList.add('unlocked');
+      else locked.hidden=false, locked.querySelector('h3').textContent='Originalbilder folgen.';
+    }catch(_){ locked.hidden=false; locked.querySelector('h3').textContent='Originalbilder folgen.'; }
+  }
+  tick(); setInterval(tick,1000); $('year').textContent=new Date().getFullYear();
+  let selected=50;
+  document.querySelectorAll('.amount').forEach(btn=>btn.addEventListener('click',()=>{
+    selected=Number(btn.dataset.amount); $('custom').value=selected;
+    document.querySelectorAll('.amount').forEach(b=>b.setAttribute('aria-pressed',String(b===btn)));
+  }));
+  $('custom').addEventListener('input',()=>{selected=Number($('custom').value);document.querySelectorAll('.amount').forEach(b=>b.setAttribute('aria-pressed','false'));});
+  $('copy-twint').addEventListener('click',async()=>{
+    const amount=Number($('custom').value), status=$('payment-status');
+    if(!Number.isInteger(amount)||amount<5||amount>10000){
+      status.textContent='Bitte einen Betrag zwischen CHF 5 und CHF 10’000 eingeben.';
+      return;
+    }
+    const number='+41763227981';
+    try{
+      if(navigator.clipboard && window.isSecureContext){
+        await navigator.clipboard.writeText(number);
+      }else{
+        const field=document.createElement('textarea');
+        field.value=number; field.setAttribute('readonly','');
+        field.style.position='absolute'; field.style.left='-9999px';
+        document.body.appendChild(field); field.select();
+        const copied=document.execCommand('copy'); field.remove();
+        if(!copied) throw new Error('Kopieren nicht verfügbar');
+      }
+      status.textContent='TWINT-Nummer kopiert. Betrag: CHF '+amount.toLocaleString('de-CH')+'. Bitte in TWINT manuell eingeben.';
+    }catch(_){
+      status.textContent='Automatisches Kopieren nicht möglich. Bitte Nummer markieren und kopieren: +41 76 322 79 81';
+    }
+  });
+  fetch('/api/funding').then(r=>r.ok?r.json():null).then(data=>{
+    if(!data||!Number.isFinite(data.raised_chf))return;
+    const amount=Math.max(0,data.raised_chf), pct=Math.min(100,amount/100000*100);
+    $('raised').textContent='CHF '+amount.toLocaleString('de-CH',{maximumFractionDigits:2});
+    $('percent').textContent=pct.toFixed(1).replace('.',',')+'%';$('progress-bar').style.width=pct+'%';
+  }).catch(()=>{});
+  if(Date.now()>=target) unlockGallery();
+})();
+</script>
+</body></html>
